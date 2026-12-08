@@ -1,0 +1,23 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any, Final, TypeAlias
+
+from ..core import ErrorMapper, RawError, decode_json
+
+ListAuditMitigationActionsExecutionsErrorBody: TypeAlias = Any | RawError
+
+
+@dataclass(frozen=True, slots=True)
+class _ListAuditMitigationActionsExecutionsError:
+    def map(self, status_code: int, content: bytes) -> ListAuditMitigationActionsExecutionsErrorBody:
+        match status_code:
+            case 480 | 481 | 482:
+                return decode_json[Any](content)
+            case _:
+                return RawError(status_code, content)
+
+
+list_audit_mitigation_actions_executions_error_mapper: Final[
+    ErrorMapper[ListAuditMitigationActionsExecutionsErrorBody]
+] = _ListAuditMitigationActionsExecutionsError()

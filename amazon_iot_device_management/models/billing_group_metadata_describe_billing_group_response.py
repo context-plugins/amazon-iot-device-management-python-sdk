@@ -1,0 +1,14 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, RFC3339DateTime, SdkBaseModel
+
+
+class BillingGroupMetadataDescribeBillingGroupResponse(SdkBaseModel):
+    creation_date: Optional[RFC3339DateTime] = Field(default=UNSET, alias="creationDate")
+
+
+class BillingGroupMetadataDescribeBillingGroupResponseDict(TypedDict):
+    creation_date: NotRequired[RFC3339DateTime]

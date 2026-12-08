@@ -1,0 +1,24 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .criteria import Criteria, CriteriaDict
+from .metric_dimension_behavior import MetricDimensionBehavior, MetricDimensionBehaviorDict
+
+
+class BehaviorViolationEvent(SdkBaseModel):
+    name: str
+    metric: Optional[str] = UNSET
+    metric_dimension: Optional[MetricDimensionBehavior] = Field(default=UNSET, alias="metricDimension")
+    criteria: Optional[Criteria] = UNSET
+    suppress_alerts: Optional[bool] = Field(default=UNSET, alias="suppressAlerts")
+
+
+class BehaviorViolationEventDict(TypedDict):
+    name: str
+    metric: NotRequired[str]
+    metric_dimension: NotRequired[MetricDimensionBehaviorDict]
+    criteria: NotRequired[CriteriaDict]
+    suppress_alerts: NotRequired[bool]

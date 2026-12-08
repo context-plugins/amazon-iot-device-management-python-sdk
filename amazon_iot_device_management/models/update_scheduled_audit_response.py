@@ -1,0 +1,14 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+
+
+class UpdateScheduledAuditResponse(SdkBaseModel):
+    scheduled_audit_arn: Optional[str] = Field(default=UNSET, alias="scheduledAuditArn")
+
+
+class UpdateScheduledAuditResponseDict(TypedDict):
+    scheduled_audit_arn: NotRequired[str]

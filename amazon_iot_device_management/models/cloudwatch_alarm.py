@@ -1,0 +1,20 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import TypedDict
+
+from ..core import SdkBaseModel
+
+
+class CloudwatchAlarm(SdkBaseModel):
+    role_arn: str = Field(alias="roleArn")
+    alarm_name: str = Field(alias="alarmName")
+    state_reason: str = Field(alias="stateReason")
+    state_value: str = Field(alias="stateValue")
+
+
+class CloudwatchAlarmDict(TypedDict):
+    role_arn: str
+    alarm_name: str
+    state_reason: str
+    state_value: str
